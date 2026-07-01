@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AcneCare - Cuidados Eficazes para Adolescentes</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <h1>Acne<span>Care</span></h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#home">Início</a></li>
+                    <li><a href="#sobre">Sobre a Acne</a></li>
+                    <li><a href="#blog">Blog de Atividades</a></li>
+                    <li><a href="#nova-postagem" class="btn-nav">Nova Postagem</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="container">
+            <h2>Cuidados Eficazes para a Pele na Adolescência</h2>
+            <p>Um projeto integrado das alunas de Farmácia, Estética e Enfermagem voltado para a saúde, autoestima e conscientização sobre a acne.</p>
+            <a href="#sobre" class="btn-primary">Aprender sobre a Acne</a>
+        </div>
+    </section>
+
+    <section id="sobre" class="info-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Entendendo a Acne</h2>
+                <p>Informações científicas e práticas preparadas por nossa equipe de saúde.</p>
+            </div>
+            
+            <div class="grid-info">
+                <div class="info-card">
+                    <h3>O que é a Acne?</h3>
+                    <p>A acne é uma condição inflamatória que ocorre quando os folículos pilosos da pele ficam obstruídos por sebo e células mortas, sendo muito comum na adolescência devido às alterações hormonais.</p>
+                </div>
+                <div class="info-card">
+                    <h3>Mitos vs. Verdades</h3>
+                    <p><strong>Mito:</strong> Lavar o rosto várias vezes ao dia cura a acne. <br>
+                    <strong>Verdade:</strong> A limpeza excessiva pode causar o efeito rebote, aumentando a produção de oleosidade.</p>
+                </div>
+                <div class="info-card">
+                    <h3>Dicas de Cuidado</h3>
+                    <p>Mantenha uma rotina simples: higienização com sabonete adequado, hidratação (sim, pele oleosa precisa de hidratação!) e uso indispensável de protetor solar facial.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="blog" class="blog-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Blog de Atividades</h2>
+                <p>Acompanhe os workshops, atendimentos e estudos práticos realizados pelas alunas de Farmácia, Estética e Enfermagem.</p>
+            </div>
+
+            <div class="blog-filters">
+                <button class="filter-btn active" onclick="filtrarPosts('todos')">Todos</button>
+                <button class="filter-btn" onclick="filtrarPosts('Farmácia')">Farmácia</button>
+                <button class="filter-btn" onclick="filtrarPosts('Estética')">Estética</button>
+                <button class="filter-btn" onclick="filtrarPosts('Enfermagem')">Enfermagem</button>
+            </div>
+
+            <div class="blog-grid" id="blogGrid">
+                <div class="post-card" data-category="Estética">
+                    <div class="media-placeholder">
+                        <img src="https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?w=500" alt="Limpeza de pele">
+                    </div>
+                    <div class="post-content">
+                        <span class="badge badge-estetica">Estética</span>
+                        <h3>Workshop de Limpeza de Pele Profunda</h3>
+                        <p>Hoje realizamos uma ação prática demonstrando o passo a passo de uma higienização correta para peles acneicas.</p>
+                        <span class="post-date">01 de Julho de 2026</span>
+                    </div>
+                </div>
+
+                <div class="post-card" data-category="Farmácia">
+                    <div class="media-placeholder">
+                        <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=500" alt="Laboratório">
+                    </div>
+                    <div class="post-content">
+                        <span class="badge badge-farmacia">Farmácia</span>
+                        <h3>Análise de Ativos Cosméticos</h3>
+                        <p>Estudo dos efeitos do Ácido Salicílico e da Niacinamida na redução do processo inflamatório da acne.</p>
+                        <span class="post-date">28 de Junho de 2026</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="nova-postagem" class="upload-section">
+        <div class="container">
+            <div class="form-container">
+                <h2>Área de Publicação</h2>
+                <p>Alunas, utilizem o espaço abaixo para subir fotos, vídeos e relatar as atividades do projeto.</p>
+                
+                <form id="postForm">
+                    <div class="form-group">
+                        <label for="postTitle">Título da Atividade</label>
+                        <input type="text" id="postTitle" required placeholder="Ex: Ação de conscientização na escola X">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="postCategory">Curso / Área</label>
+                        <select id="postCategory" required>
+                            <option value="Farmácia">Farmácia</option>
+                            <option value="Estética">Estética</option>
+                            <option value="Enfermagem">Enfermagem</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="postDescription">Descrição da Atividade</label>
+                        <textarea id="postDescription" rows="4" required placeholder="Conte um pouco sobre o que foi feito..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="postMedia">Upload de Foto ou Vídeo</label>
+                        <input type="file" id="postMedia" accept="image/*, video/*" required>
+                    </div>
+
+                    <button type="submit" class="btn-submit">Publicar no Blog</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 AcneCare - Projeto Acadêmico Integrado (Farmácia, Estética e Enfermagem).</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
